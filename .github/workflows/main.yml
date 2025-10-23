@@ -1,0 +1,17 @@
+name: Send Daily Email Notifications
+
+on:
+  schedule:
+    - cron: '0 6 * * *'  # Täglich um 6:00 Uhr UTC
+  workflow_dispatch:  # Ermöglicht manuelles Auslösen zum Testen
+
+jobs:
+  send-notifications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call notification function
+        run: |
+          curl -X POST "https://uckermark-connection.base44.app/api/apps/68f697e48183567fc4f8fb18/functions/sendNotificationSummaries" \
+            -H "Content-Type: application/json" \
+            -H "api_key: d0091b3bba3d4476820f9c4483587aa8" \
+            -d '{}'
